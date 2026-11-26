@@ -6,6 +6,12 @@ Find the intended final width from the user's instructions or the manuscript. If
 
 Lay out at the intended size with short line-wrapped labels, parameterized spacing, consistent node styles, and anchored arrows. Route feedback paths around objects with sufficient clearance. Draw technical glyphs with TikZ primitives in scoped coordinates. Use the reference paper's four colors only as optional defaults. Colors, line styles, shapes, and arrows that carry scientific meaning need direct labels or a key. Distinguish comparable repeated elements consistently.
 
+## Clearance and centering
+
+Every container needs visible inner margin. Keep at least 1.5 mm at final printed size between any text, glyph, or child box and the border of its container, including nodes, panels, legends, keys, and drawn glyphs such as chips or icons with text inside. Keep the same minimum between neighboring boxes. When children are placed at absolute coordinates, derive their positions from the container bounds with a named margin instead of hard-coding them. Compute the extent of each child as its center plus half its width, inner sep included, and include labels anchored above or below it. Prefer enlarging the container, or shortening a label, over shrinking text.
+
+Center labels vertically. A single-line label in a framed box, legend, or key needs equal space above its cap height and below its baseline. Default node and legend sizing reserves the full font descent below the text, so the bottom gap looks larger than the top gap. For rows of comparable nodes, set `text height` and `text depth` explicitly, for example `text height=1.6ex,text depth=0.25ex`, or align on `base`. Centre multi-line text horizontally inside its container with `align=center`. Apply the same check to legends produced by plotting libraries in the same figure set. For example, Matplotlib legends need their frame's bottom edge raised by about 0.28 times the font size.
+
 Do not shrink a dense figure to fit and accept unreadable text. Reallocate space, simplify only nonessential visual details, split panels, or discuss a larger figure with the user. If scaling is necessary, inspect the final effective type size and stroke widths after scaling. Preserve supplied labels, symbols, and relationships.
 
 ## Preflight and compile
