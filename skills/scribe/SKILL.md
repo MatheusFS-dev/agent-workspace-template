@@ -67,6 +67,7 @@ Use the heavier scope when uncertain. Upgrade if hidden complexity appears.
 | Cover letter | `references/workflows/writing-cover-letters.md`, then quality control; start from `assets/cover-letter.tex` for LaTeX |
 | Editing an existing LaTeX manuscript or removing revision color | The relevant operation module and `references/scribe-style-guide.md` |
 | Manuscript-scale drafting or restructuring | `planning-manuscript-work.md`, `executing-writing-plans.md`, the relevant operation module, then quality control |
+| Reduction or optimization of manuscript text and figures as a marked-up review (only on explicit request) | `references/workflows/reduction-review.md`, `assets/reduction-review-markup.tex`, then `references/scribe-style-guide.md` for LaTeX |
 | Modifying this skill | `references/workflows/writing-scribe-skills.md` |
 
 Load `references/scribe-style-guide.md` only for LaTeX, citations, acronyms, equations, units, or formatting. Load one topical file under `references/reviewer-examples/` only when the corresponding reviewer risk is material. Use `references/writing-guide-pages-27-52.md` only for broader publication, reproducibility, ethics, or peer-review guidance.
