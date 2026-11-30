@@ -159,8 +159,11 @@ for focused Python tests or embedding.
 On Windows, `~` is the current `%USERPROFILE%` directory.
 
 The default status lines show the active model and reasoning level,
-context used, and 5-hour and weekly usage. Codex renders these natively;
-Claude Code and Antigravity CLI run their installed `statusline.py` formatter.
+context used, and 5-hour and weekly usage left. Codex renders these natively;
+Claude Code and Antigravity CLI run their installed `statusline.py` formatter,
+which matches the Codex layout and colors (set `NO_COLOR` to disable them).
+Antigravity reports separate quota buckets per model family, so the formatter
+reads `gemini-*` for Gemini models and `3p-*` for all others.
 
 Antigravity support is intentionally CLI-only. Its global rules stay in
 `~/.gemini/GEMINI.md`; Antigravity CLI discovers global skills from its separate
