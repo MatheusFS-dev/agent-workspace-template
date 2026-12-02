@@ -57,6 +57,7 @@ Compare against the supplied source for facts, causal relations, numbers, signs,
 - Reviewer responses answer each comment and promise only changes actually made or clearly proposed.
 - Hidden brainstorming notes, revision reports, placeholders, and tool artifacts are absent.
 - Formatting follows the requested plain-text or LaTeX contract.
+- Every cited bibliography entry follows the style-guide "Bibliography Entries" rules: venue et al. threshold, required fields, abbreviated venue names, published version of preprints, protected title capitalization, and no unrequested DOI or URL. Unverifiable fields are reported, not invented.
 - Every figure and table is cited and interpreted; captions define the metrics and abbreviated columns needed to read them, and decimal formatting is consistent.
 
 When complete LaTeX sources and tools are available, compile or lint before claiming compilation success. Otherwise state only what was inspected.

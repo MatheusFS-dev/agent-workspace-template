@@ -16,6 +16,32 @@ Direct citations attribute a statement explicitly to the cited work. Indirect ci
 
 LaTeX spacing rule: always use a non-breaking space before attached citations and cross-references: `word~\cite{Key}`, `Fig.~\ref{fig:name}`, `Table~\ref{tab:name}`, `Section~\ref{sec:name}`, and `Eq.~\eqref{eq:name}`.
 
+### Bibliography Entries
+
+Check every cited `.bib` entry against the venue's reference rules and the publisher's record before treating the bibliography as finished. For IEEE venues, journals and letters alike, follow the IEEE Reference Guide. Never fill a missing field with a plausible value. Report each field that cannot be verified to the user.
+
+**Author lists.** Give the full author list in the `.bib` entry and let the bibliography style decide where et al. starts. Do not truncate author fields with `and others` when the full list is available, because this produces mixed lists. IEEE lists every author up to six and renders seven or more as the first author followed by et al. For IEEEtran, put this control entry in the `.bib` file and call `\bstctlcite{IEEEexample:BSTcontrol}` right after `\begin{document}`:
+
+```bibtex
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal = "1"
+}
+```
+
+For biblatex, set `maxbibnames=6` and `minbibnames=1`. When prose names the authors of a work with three or more authors, write the first author followed by et al., for example `Chai et al.~\cite{Chai22}`. Write names as `Last, Given` with initials followed by periods, and keep multi-part surnames such as `de Souza` or `dos Reis` in the surname so initials render correctly.
+
+**Required fields.** A journal entry needs authors, title, abbreviated journal name, volume, issue number when the journal uses issues, pages or article number, and year. A conference entry needs authors, title, `Proc.` followed by the abbreviated conference name with its acronym, city and country when known, year, and pages. Use the IEEE abbreviations consistently, for example `IEEE Trans. Wireless Commun.`, `IEEE Commun. Lett.`, and `Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)`, not a mix of full and abbreviated names.
+
+**Status.** Before citing a preprint, check whether it has been published, and cite the published version when it exists. Cite an accepted but unpublished work with `note={to be published}`. Do not cite a preprint server as a journal when a journal version exists.
+
+**Title capitalization.** IEEEtran and many other styles convert titles to sentence case. Protect proper nouns, acronyms, and model or tool names with braces, for example `{MobileNetV3}`, `{MnasNet}`, `{Optuna}`, `{Rician}`, and `{6G}`.
+
+**DOI and URL.** Omit `doi` and `url` fields unless the user or venue requires them. Keep a URL only for a source with no other locator, such as software or a web page.
+
+After compiling, inspect the `.bbl` file or the PDF reference list and confirm that every entry follows these rules.
+
 ### Acronyms
 
 Every acronym appearing in LaTeX manuscript text must be defined in the acronym file using `\DeclareAcronym{...}` and referenced in the text using `\ac{...}`. In standalone letters, spell out unfamiliar terms on first use and do not require an external acronym file.

@@ -70,7 +70,7 @@ Use the heavier scope when uncertain. Upgrade if hidden complexity appears.
 | Reduction or optimization of manuscript text and figures as a marked-up review (only on explicit request) | `references/workflows/reduction-review.md`, `assets/reduction-review-markup.tex`, then `references/scribe-style-guide.md` for LaTeX |
 | Modifying this skill | `references/workflows/writing-scribe-skills.md` |
 
-Load `references/scribe-style-guide.md` only for LaTeX, citations, acronyms, equations, units, or formatting. Load one topical file under `references/reviewer-examples/` only when the corresponding reviewer risk is material. Use `references/writing-guide-pages-27-52.md` only for broader publication, reproducibility, ethics, or peer-review guidance.
+Load `references/scribe-style-guide.md` only for LaTeX, citations, bibliography entries, acronyms, equations, units, or formatting. Load one topical file under `references/reviewer-examples/` only when the corresponding reviewer risk is material. Use `references/writing-guide-pages-27-52.md` only for broader publication, reproducibility, ethics, or peer-review guidance.
 
 Use `references/bad-response-patterns.md` only when a draft or source exhibits a matching weakness or the user requests examples. Never read it in full during ordinary work. Search its headings or keywords, then read no more than two matching `##` sections per task.
 
