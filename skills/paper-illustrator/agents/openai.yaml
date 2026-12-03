@@ -1,9 +1,0 @@
-interface:
-  display_name: Paper Illustrator
-  short_description: Create scientific figures with TikZ or image generation
-  default_prompt: Use $paper-illustrator to create or revise a publication-ready scientific
-    figure, in LaTeX/TikZ by default or with image generation when a PNG is requested.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
-policy:
-  allow_implicit_invocation: true

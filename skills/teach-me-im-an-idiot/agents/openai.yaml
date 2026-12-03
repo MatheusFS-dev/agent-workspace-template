@@ -1,7 +1,0 @@
-interface:
-  display_name: Explain to an Idiot
-  short_description: Detailed explanations with diagrams, pages, or video
-  default_prompt: Use $teach-me-im-an-idiot to explain a concept, mechanism, result, or codebase
-    in detail, and choose text, a diagram, an interactive page, or a narrated video when it helps.
-policy:
-  allow_implicit_invocation: false

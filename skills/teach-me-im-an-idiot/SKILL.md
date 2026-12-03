@@ -1,7 +1,6 @@
 ---
 name: teach-me-im-an-idiot
 description: Explain a concept, mechanism, result, or codebase in detail, with text, diagrams, pages, or video. Manual invocation only.
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/*), Bash(bash ${CLAUDE_SKILL_DIR}/scripts/setup.sh)
 ---
 
