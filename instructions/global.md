@@ -149,3 +149,10 @@ Follow applicable project instructions and matching skills. Never modify skill f
 - Use the `explainer` skill for reports of findings and for explanations given to the user in the chat, such as test or simulation results, analyses, investigations, explaining a paper or method, proposed solutions, and explanations of why something happens.
 - Never activate this gate for writing or editing papers, manuscripts, `.tex` files, or `README.md` files. They follow the scientific writing and README gates.
 - Save a report file under `docs/reports/` only when the user asks for a report or file.
+
+### Explain-to-an-idiot subgate
+
+- Never load `explain-to-an-idiot` automatically. Use it only when the user explicitly invokes it, for example with `/explain-to-an-idiot`.
+- When the user invokes it, use it instead of `explainer` for that request. Do not load or apply `explainer` alongside it.
+- Save every output of that request in `docs/explanations/<topic-slug>/`, with `docs/` at the git root, or in the working directory when there is no git repository. Use a lowercase kebab-case slug of three to six words.
+- Inside that folder, save whatever the skill generates.
