@@ -1,6 +1,6 @@
 ---
-name: session-handoff
-description: Save or restore a portable task handoff when the user says "handoff context" or explicitly asks to preserve, checkpoint, resume, or restore session context.
+name: baton-pass
+description: Session handoff. Save or restore a portable task handoff when the user says "handoff context" or explicitly asks to preserve, checkpoint, resume, or restore session context.
 ---
 
 # Session Handoff

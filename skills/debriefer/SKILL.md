@@ -1,5 +1,5 @@
 ---
-name: explainer
+name: debriefer
 description: Use when explaining something to the user in the chat or writing a report of findings, such as results of a benchmark, simulation, or test, an analysis, an issue investigation, a paper or method the user does not understand, a proposed solution, or why something happens. Not for writing papers, manuscripts, LaTeX, or README files.
 ---
 

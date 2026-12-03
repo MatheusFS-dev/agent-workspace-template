@@ -1,8 +1,3 @@
----
-name: create-publication-figures
-description: Generate or revise clear, publication-ready scientific conceptual figures, system overviews, architecture diagrams, and data-flow illustrations by using an image-generation model directly. Use for first-time figure generation or for strict, change-only updates to the latest figure when scientific meaning, cross-view consistency, paper-scale legibility, and visual fidelity require explicit review. Deliver both a high-resolution PNG and a single-page PDF made from that exact PNG. Do not use code-based drawing or programmatic figure generation.
----
-
 # Create Publication Figures
 
 Generate the figure itself with an image-generation model. Treat this skill as a reusable image-generation prompt and visual-quality contract.

@@ -1,5 +1,5 @@
 ---
-name: scientific-plot-maker
+name: plot-smith
 description: |
   Use when creating or reviewing plots, graphs, charts, axes-based data displays,
   results visualizations, Matplotlib code, or plot styling.

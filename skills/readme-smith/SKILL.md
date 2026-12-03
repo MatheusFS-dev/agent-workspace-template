@@ -1,5 +1,5 @@
 ---
-name: readmaker
+name: readme-smith
 description: Use when creating, rewriting, refreshing, or editing Markdown README.md files in repositories, including root and nested READMEs.
 ---
 
@@ -44,7 +44,7 @@ A root README is exactly `README.md` at the Git worktree root.
 | Request and target | Required behavior |
 | --- | --- |
 | Create a root README or explicitly rewrite, refresh, or modernize it | Use the complete root contract below. |
-| Make a narrow edit to a nonconforming root README | Keep the edit narrow. Ask for confirmation before migrating the rest of the document to the readmaker style. |
+| Make a narrow edit to a nonconforming root README | Keep the edit narrow. Ask for confirmation before migrating the rest of the document to the readme-smith style. |
 | Edit a conforming root README | Preserve every mandatory root element while making the requested change. |
 | Create or edit a nested README | Use the nested README guidance below. |
 

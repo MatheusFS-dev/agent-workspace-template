@@ -1,15 +1,15 @@
-"""Contract tests for the portable session-handoff skill."""
+"""Contract tests for the portable baton-pass skill."""
 
 from pathlib import Path
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_PATH = ROOT / "skills" / "session-handoff" / "SKILL.md"
+SKILL_PATH = ROOT / "skills" / "baton-pass" / "SKILL.md"
 
 
 def read_skill() -> str:
-    """Return the session-handoff contract in lowercase.
+    """Return the baton-pass contract in lowercase.
 
     Returns:
         Lowercase skill text for case-insensitive contract assertions.

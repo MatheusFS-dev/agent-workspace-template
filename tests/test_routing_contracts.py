@@ -35,10 +35,10 @@ def _load_toml_parser():
 tomllib = _load_toml_parser()
 PROMPT_REMINDER = (
     "Apply global gates: code/debug=Superpowers (even small edits). "
-    "plot=Superpowers+scientific-plot-maker. research=no Superpowers. paper=scribe. "
-    "README=readmaker. explain/report=explainer. docs=docs/. "
+    "plot=Superpowers+plot-smith. research=no Superpowers. paper=scribe. "
+    "README=readme-smith. explain/report=debriefer. docs=docs/. "
     "test scripts=tests/agents/<area>/ unless user path. "
-    "if asked: ingest=ingest-context, handoff=session-handoff."
+    "if asked: ingest=ingest-context, handoff=baton-pass."
 )
 
 
@@ -71,21 +71,21 @@ class RoutingContractTest(unittest.TestCase):
         self.assertIn("resume when the answers resolve the uncertainty", instructions)
         self.assertIn("do not require an extra confirmation", instructions)
 
-    def test_global_gate_routes_explanations_and_reports_to_explainer(self) -> None:
-        """Route chat explanations and reports to the explainer, never papers."""
+    def test_global_gate_routes_explanations_and_reports_to_debriefer(self) -> None:
+        """Route chat explanations and reports to the debriefer, never papers."""
         instructions = read("instructions/global.md")
 
         self.assertIn("## explanations and reports gate", instructions)
-        self.assertIn("`explainer` skill", instructions)
+        self.assertIn("`debriefer` skill", instructions)
         self.assertIn("explanations given to the user in the chat", instructions)
         self.assertIn("never activate this gate for writing or editing papers", instructions)
         self.assertIn("explaining a paper", instructions)
         self.assertIn("`docs/reports/`", instructions)
         self.assertNotIn("explain the code step by step", instructions)
 
-    def test_explainer_loads_one_case_file_per_request_type(self) -> None:
+    def test_debriefer_loads_one_case_file_per_request_type(self) -> None:
         """Keep each report type in its own file so only one loads at a time."""
-        skill = read("skills/explainer/SKILL.md")
+        skill = read("skills/debriefer/SKILL.md")
         cases = (
             "test-results",
             "analysis",
@@ -96,12 +96,12 @@ class RoutingContractTest(unittest.TestCase):
             "general",
         )
 
-        self.assertIn("name: explainer", skill)
+        self.assertIn("name: debriefer", skill)
         self.assertIn("read only the one case file", skill)
         for case in cases:
             path = f"references/cases/{case}.md"
             self.assertIn(path, skill)
-            case_text = read(f"skills/explainer/{path}")
+            case_text = read(f"skills/debriefer/{path}")
             self.assertIn("open with", case_text)
             self.assertIn("saved report headings", case_text)
 
@@ -110,7 +110,7 @@ class RoutingContractTest(unittest.TestCase):
         instructions = read("instructions/global.md")
 
         self.assertIn("## session handoff gate", instructions)
-        self.assertIn("`session-handoff` skill", instructions)
+        self.assertIn("`baton-pass` skill", instructions)
         self.assertIn("handoff context", instructions)
         self.assertIn("save, checkpoint, or preserve session context", instructions)
         self.assertIn("load, resume, or restore session context", instructions)
@@ -121,7 +121,7 @@ class RoutingContractTest(unittest.TestCase):
         instructions = read("instructions/global.md")
 
         self.assertIn(
-            "`scientific-plot-maker` skill when creating, modifying, styling, or "
+            "`plot-smith` skill when creating, modifying, styling, or "
             "reviewing plots, graphs, charts, axes-based data displays, or results "
             "visualizations",
             instructions,
@@ -143,7 +143,7 @@ class RoutingContractTest(unittest.TestCase):
 
     def test_plot_skill_excludes_non_plot_figures_and_preserves_override(self) -> None:
         """Prevent the plotting skill from claiming diagrams or user overrides."""
-        skill = read("skills/scientific-plot-maker/SKILL.md")
+        skill = read("skills/plot-smith/SKILL.md")
 
         self.assertIn(
             "use this skill for axes-based data displays and results visualizations",
@@ -166,13 +166,13 @@ class RoutingContractTest(unittest.TestCase):
 
         self.assertIn(
             "route plots, graphs, charts, axes-based data displays, and results "
-            "visualizations to `scientific-plot-maker`",
+            "visualizations to `plot-smith`",
             skill,
         )
         self.assertIn(
             "route non-plot paper visuals, including conceptual illustrations, "
             "architecture or system diagrams, and data-flow diagrams, to "
-            "`create-publication-figures-latex`",
+            "`paper-illustrator`",
             skill,
         )
         self.assertIn(

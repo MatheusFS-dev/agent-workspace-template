@@ -105,7 +105,7 @@ Follow applicable project instructions and matching skills. Never modify skill f
 ## README gate
 
 - Do not use the Superpowers plugin or its skills for README writing unless the user explicitly requests it.
-- Use the `readmaker` skill for creating, rewriting, or editing Markdown `README.md` files unless the user explicitly requests otherwise.
+- Use the `readme-smith` skill for creating, rewriting, or editing Markdown `README.md` files unless the user explicitly requests otherwise.
 - Preserve source facts, terminology, and scope. Ground source-based writing in the supplied material. Do not silently fill gaps with general knowledge.
 - Use common README conventions to write the content.
 - Remove repetition, unsupported claims, vague qualifiers, and unnecessary structure.
@@ -113,7 +113,7 @@ Follow applicable project instructions and matching skills. Never modify skill f
 
 ## Plotting gate
 
-- Use the Superpowers plugin and the `scientific-plot-maker` skill when creating, modifying, styling, or reviewing plots, graphs, charts, axes-based data displays, or results visualizations.
+- Use the Superpowers plugin and the `plot-smith` skill when creating, modifying, styling, or reviewing plots, graphs, charts, axes-based data displays, or results visualizations.
 - Apply this routing when plotting is nested inside a coding, debugging, research, or writing task.
 - Do not use the plotting skill for conceptual illustrations, architecture diagrams, system diagrams, or data-flow diagrams.
 - An explicit user request for another skill or method overrides this default routing.
@@ -133,7 +133,7 @@ Follow applicable project instructions and matching skills. Never modify skill f
 ## Session handoff gate
 
 - Activate this gate only when the user says `handoff context` or explicitly asks to save, checkpoint, or preserve session context; load, resume, or restore session context.
-- Use the `session-handoff` skill to save or restore the portable task handoff.
+- Use the `baton-pass` skill to save or restore the portable task handoff.
 - Do not activate this gate for ordinary progress updates or summaries.
 
 ## Repository docs gate
@@ -146,13 +146,13 @@ Follow applicable project instructions and matching skills. Never modify skill f
 
 ## Explanations and reports gate
 
-- Use the `explainer` skill for reports of findings and for explanations given to the user in the chat, such as test or simulation results, analyses, investigations, explaining a paper or method, proposed solutions, and explanations of why something happens.
+- Use the `debriefer` skill for reports of findings and for explanations given to the user in the chat, such as test or simulation results, analyses, investigations, explaining a paper or method, proposed solutions, and explanations of why something happens.
 - Never activate this gate for writing or editing papers, manuscripts, `.tex` files, or `README.md` files. They follow the scientific writing and README gates.
 - Save a report file under `docs/reports/` only when the user asks for a report or file.
 
 ### Explain-to-an-idiot subgate
 
-- Never load `explain-to-an-idiot` automatically. Use it only when the user explicitly invokes it, for example with `/explain-to-an-idiot`.
-- When the user invokes it, use it instead of `explainer` for that request. Do not load or apply `explainer` alongside it.
+- Never load `teach-me-im-an-idiot` automatically. Use it only when the user explicitly invokes it, for example with `/teach-me-im-an-idiot`.
+- When the user invokes it, use it instead of `debriefer` for that request. Do not load or apply `debriefer` alongside it.
 - Save every output of that request in `docs/explanations/<topic-slug>/`, with `docs/` at the git root, or in the working directory when there is no git repository. Use a lowercase kebab-case slug of three to six words.
 - Inside that folder, save whatever the skill generates.
