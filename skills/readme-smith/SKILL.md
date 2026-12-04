@@ -56,7 +56,11 @@ permission to rewrite the entire root README.
 Root README creation and explicit rewrite or refresh must include all of the
 following, adapted to verified project data:
 
-1. A capsule-render header whose text and colors suit the actual project.
+1. A capsule-render header whose text and colors suit the actual project. Wrap it in
+   a `<picture>` element with `prefers-color-scheme` sources, as in the template, so
+   the header text stays readable in both light and dark GitHub themes: light text
+   (`fontColor`) for dark, dark text for light, and the dark-theme URL as the `<img>`
+   fallback. Keep the same `color`, `text` and `fontSize` in all three URLs.
 2. A `<div align="center">` containing a fenced text block with an ASCII banner
    for the actual project name. Here, generate a simple ASCII banner for the project, but ALWAYS TELL THE USER IN THE END THIS EXACT SENTENCE:
 
