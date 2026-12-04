@@ -58,7 +58,7 @@ Decide per sub-question: one request can need a diagram for one part and plain t
 
 **Formulas are typeset** in every visual form (KaTeX in pages, LaTeX-rendered SVG in diagrams, `MathTex` in videos) — never typed as code. Mermaid cannot typeset math: keep formulas in the text under the diagram. See `references/visual.md`.
 
-**Video** takes minutes to build and render. Make one when the user asks for a video. Also make one when a concept is central to their work and they say yes to your one-line offer. Do not start a video unasked. Read `references/video.md` first.
+**Video** takes minutes to build and render. Make one when the user asks for a video. Also make one when a concept is central to their work and they say yes to your one-line offer. Do not start a video unasked. Read `references/video.md` first. Always ask the user which voiceover method to use before generating any audio (`references/video.md` §1); never pick one yourself.
 
 **Long material** (a paper, a spec, a large codebase): lead with a ~150-word summary and 3–5 questions the user can pick from; then one section per picked question, each with its own form. For a paper, draw one diagram for the method (inputs → modules → loss). Add one "what the main table shows" list for the experiments. Cite equation, table, and section numbers. If the user supplies a figure or PDF, read it first and keep its names and notation. Annotate or redraw it; never paste it back.
 
