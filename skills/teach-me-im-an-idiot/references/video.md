@@ -29,21 +29,20 @@ Work in a fresh project folder: `$PY $X init explainer-<topic> --title "…"` wr
  "scenes": [{"id": "Intro", "narration": "..."}, {"id": "Ratio", "narration": "..."}]}
 ```
 
-**Privacy.** `edge` and `elevenlabs` send the narration text to Microsoft / ElevenLabs. If the narration names internal systems, unreleased work, or private data, say so to the user before running `tts`, or use an offline engine.
+**Voiceover method: always Microsoft (`edge`).** Do not ask the user which engine to use. Run `tts` with the default `edge` engine on every video. Ask the user only in the two cases below.
 
-**Voiceover method: the user always chooses.** Before the first `tts` run, and before writing `script.json`'s `voice`, ask the user which method to use, with `AskUserQuestion` where the host has it, otherwise a plain numbered list. Ask even when the request names a video and nothing else, when only one engine is installed, when `check` shows the online host is unreachable, and when an earlier project used an engine. Offer only the methods that apply on this machine (drop `say` outside macOS, drop `elevenlabs` when the user has no account), each with its cost:
-1. `edge`: free, online, best default quality, sends the narration text to Microsoft.
-2. `espeak`: offline, robotic, exact cues, fine for drafts.
-3. `say`: offline, macOS only.
-4. `elevenlabs`: paid, online, needs `ELEVENLABS_API_KEY` and a voice id.
-5. Own audio: a recorded voice or another TTS, see "Bringing your own audio" below.
+**When the narration describes unreleased research, internal systems, or private data.** Before running `tts`, ask the user whether to send that text to Microsoft, with `AskUserQuestion` where the host has it. Never decide on your own: do not send it silently, do not hold it back, and do not switch to another engine without the user's answer. If they decline, offer the alternatives listed under "When `edge` fails".
 
-Mark no option as chosen for the user. Wait for the answer, then run `tts` with the matching `--engine`. The `edge` default in `explainer.py` is a fallback for the script, not a decision for you. When the user says "you pick" or "whatever", that is their answer: use `edge`, say so in one line, and give the privacy note below. A choice made for one project does not carry to the next.
+**When `edge` fails.** Diagnose and fix it first: run `$PY $X check`, then follow "Troubleshooting" (network, TLS proxy and `SSL_CERT_FILE`, edge-tts version, voice name, retry). Only when it cannot be fixed, tell the user what failed and why, and ask which alternative to use, with `AskUserQuestion` where the host has it:
+1. `espeak`: free, offline, robotic voice, exact cues.
+2. `say`: free, offline, macOS only.
+3. `elevenlabs`: paid, online, needs `ELEVENLABS_API_KEY` and a voice id.
+4. Own audio: see "Bringing your own audio" below.
 
 Then generate audio — it gives the sentence timings the storyboard needs:
 
 ```
-$PY $X tts script.json                              # edge-tts: free, online, per-sentence cues
+$PY $X tts script.json                              # Microsoft edge-tts (always used): free, online, per-sentence cues
 $PY $X tts script.json --engine espeak              # offline (espeak-ng), robotic but exact cues; fine for drafts
 $PY $X tts script.json --engine say                 # offline, macOS only
 $PY $X tts script.json --engine elevenlabs --voice <voice_id>   # paid: needs ELEVENLABS_API_KEY
