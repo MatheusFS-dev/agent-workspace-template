@@ -1,6 +1,6 @@
 ---
 name: scribe
-description: Use when drafting, rewriting, reviewing, planning, or polishing scientific manuscripts, academic sections, cover letters, reviewer responses, LaTeX prose, or research writing.
+description: Use when drafting, rewriting, reviewing, planning, polishing, or reducing the length of scientific manuscripts, academic sections, cover letters, reviewer responses, LaTeX prose, or research writing.
 allowed-tools:
   - Read
   - Grep
@@ -26,6 +26,7 @@ Classify along both dimensions.
 - **Draft:** create new academic prose.
 - **Rewrite:** transform supplied prose without changing its scientific content.
 - **Review:** diagnose structure, clarity, support, and reviewer risk without silently replacing the manuscript.
+- **Reduction:** reduce or optimize manuscript or section length, density, or figure count (for example, to fit a page limit).
 - **Reviewer response:** answer comments and describe only supported manuscript changes.
 - **Cover letter:** introduce a submission or revision to an editor using only supplied manuscript and journal facts.
 
@@ -49,6 +50,7 @@ Use the heavier scope when uncertain. Upgrade if hidden complexity appears.
 8. **Response-letter evidence:** In every response letter, reproduce the complete relevant changed or added manuscript material after the corresponding response. Mark only the exact modified or added spans in the reproduced material in blue, and keep retained context uncolored. This includes prose, equations, captions, lists, and complete new or revised tables. A summary or location reference does not replace the reproduced change.
 9. **Response-letter references:** Do not repeat manuscript citations or its bibliography in a response letter. Omit citation commands from reproduced manuscript excerpts while preserving their substantive wording. Cite and list a source in the letter only when it supports an explanation made solely in the letter.
 10. **LaTeX first-paragraph indent:** Standard LaTeX classes do not indent the first paragraph after a heading. In any LaTeX document written or edited, ensure every body paragraph is indented, including the first after each `\section`, `\subsection`, and starred variant, by loading `indentfirst` or using `\indent`. Verify in the compiled output. See "First Paragraph After a Heading" in `references/scribe-style-guide.md`.
+11. **Reduction offer-and-confirm:** For any bounded or manuscript-scale request to reduce, shorten, compress, or optimize length, figures, or page count, load `references/workflows/reduction-review.md`. Every time it triggers, briefly explain the Reduction Review feature (untouched original plus backup, separate `<name>_review.tex` and compiled `<name>_review.pdf` with color-coded proposed deletions, shorter replacements, and merge or move notes for accept/reject review) and ask the user to confirm whether they want that marked-up Reduction Review or chat-only recommendations before proceeding. Single-sentence or single-paragraph micro tightening stays on normal Rewrite.
 
 ## Routing Table
 
@@ -67,7 +69,7 @@ Use the heavier scope when uncertain. Upgrade if hidden complexity appears.
 | Cover letter | `references/workflows/writing-cover-letters.md`, then quality control; start from `assets/cover-letter.tex` for LaTeX |
 | Editing an existing LaTeX manuscript or removing revision color | The relevant operation module and `references/scribe-style-guide.md` |
 | Manuscript-scale drafting or restructuring | `planning-manuscript-work.md`, `executing-writing-plans.md`, the relevant operation module, then quality control |
-| Reduction or optimization of manuscript text and figures as a marked-up review (only on explicit request) | `references/workflows/reduction-review.md`, `assets/reduction-review-markup.tex`, then `references/scribe-style-guide.md` for LaTeX |
+| Reducing or optimizing manuscript or section length, figures, or page count (bounded or manuscript-scale) | `references/workflows/reduction-review.md`, `assets/reduction-review-markup.tex`, then `references/scribe-style-guide.md` for LaTeX |
 | Modifying this skill | `references/workflows/writing-scribe-skills.md` |
 
 Load `references/scribe-style-guide.md` only for LaTeX, citations, bibliography entries, acronyms, equations, units, or formatting. Load one topical file under `references/reviewer-examples/` only when the corresponding reviewer risk is material. Use `references/writing-guide-pages-27-52.md` only for broader publication, reproducibility, ethics, or peer-review guidance.

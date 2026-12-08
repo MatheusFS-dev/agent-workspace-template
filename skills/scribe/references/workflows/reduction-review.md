@@ -1,6 +1,17 @@
 # Reduction Review
 
-> **Supporting module:** Part of the single `scribe` skill. Load it only when the user explicitly asks for an optimization or reduction of a manuscript's text and figures delivered as a marked-up review for approval. Never apply it to ordinary rewriting, review, or length trimming.
+> **Supporting module:** Part of the single `scribe` skill. Load it for any bounded or manuscript-scale request to reduce, shorten, compress, or optimize manuscript length, figures, or page count. Do not apply it to single-sentence or single-paragraph micro edits (use normal Rewrite instead).
+
+## Offer-and-Confirm Gate
+
+Stop before producing reduction recommendations or creating review files. Every time this module is triggered, briefly explain the Reduction Review feature to the user and ask them to confirm how to proceed:
+
+- **Explain the feature:** The original `.tex` and `.pdf` stay untouched (with a `<name>_before_reduction` backup when none exists). Scribe creates a separate `<name>_review.tex` and compiles `<name>_review.pdf` showing the full manuscript with a legend on page 1 and color-coded proposals: red for removals, gray struck-through plus green for shorter replacements, red frames for removed tables or figures, and green notes for merges or moves. The user inspects the compiled PDF and accepts or rejects each mark before anything touches the original.
+- **Ask the user to choose:**
+  1. Run the full **Reduction Review** (generate `<name>_review.tex` and compiled `<name>_review.pdf`).
+  2. Provide **chat-only recommendations** (a section-by-section reduction plan without creating marked-up files).
+
+Wait for explicit confirmation. If the user chooses option 1, proceed with the Deliverable and Process below. If the user chooses option 2, use the priority order and content-map checks from Process steps 1 to 4 to deliver a structured chat plan without creating review files.
 
 ## Deliverable
 
