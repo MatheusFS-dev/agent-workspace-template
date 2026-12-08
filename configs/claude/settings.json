@@ -6,6 +6,9 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "worktree": {
+    "bgIsolation": "none"
+  },
   "hooks": {
     "UserPromptSubmit": [
       {

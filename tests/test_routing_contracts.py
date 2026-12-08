@@ -226,6 +226,14 @@ class PromptReminderContractTest(unittest.TestCase):
         self.assertEqual(len(commands), 1)
         self.assertIn(PROMPT_REMINDER, commands[0])
 
+    def test_claude_settings_disable_background_worktree_isolation(self) -> None:
+        """Let background sessions edit the main checkout in every repository."""
+        settings = json.loads(
+            (ROOT / "configs" / "claude" / "settings.json").read_text(encoding="utf-8")
+        )
+
+        self.assertEqual(settings["worktree"], {"bgIsolation": "none"})
+
     def test_codex_template_installs_the_prompt_reminder_hook(self) -> None:
         """Install the same reminder as a Codex UserPromptSubmit command hook."""
         template = (ROOT / "configs" / "codex" / "config.toml.template").read_text(
