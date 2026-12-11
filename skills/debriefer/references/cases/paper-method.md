@@ -4,8 +4,9 @@ Cover these in order. Each item is a short paragraph unless marked.
 
 1. Open with what the method or concept does in one sentence. Then state the
    problem it solves and why the usual approach was not enough.
-2. How it works in three to six steps, with a diagram of the flow. Present
-   each core equation once, then explain its symbols and what it computes.
+2. How it works in three to six steps, with a diagram of the flow. For each
+   core equation, first say in plain words what it does, then show it once and
+   explain its symbols.
    Skip equations that the idea does not need.
 3. A small worked example with real numbers that can be followed by hand.
 4. What is new compared with the usual approach, and the assumptions or limits

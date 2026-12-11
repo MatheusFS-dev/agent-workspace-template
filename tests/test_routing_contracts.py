@@ -36,7 +36,7 @@ tomllib = _load_toml_parser()
 PROMPT_REMINDER = (
     "Apply global gates: code/debug=Superpowers (even small edits). "
     "plot=Superpowers+plot-smith. research=no Superpowers. paper=scribe. "
-    "README=readme-smith. explain/report=debriefer. docs=docs/. "
+    "README=readme-smith. any explanation/summary/report=debriefer. docs=docs/. "
     "test scripts=tests/agents/<area>/ unless user path. "
     "if asked: ingest=ingest-context, handoff=baton-pass."
 )
@@ -104,6 +104,21 @@ class RoutingContractTest(unittest.TestCase):
             case_text = read(f"skills/debriefer/{path}")
             self.assertIn("open with", case_text)
             self.assertIn("saved report headings", case_text)
+
+    def test_debriefer_teaches_in_plain_didactic_style(self) -> None:
+        """Keep the plain, example-first teaching voice the user approved."""
+        skill = read("skills/debriefer/SKILL.md")
+        example = read("skills/debriefer/references/style-example.md")
+
+        self.assertIn("every explanation or summary", skill)
+        self.assertIn("references/style-example.md", skill)
+        self.assertIn("set the scene first", skill)
+        self.assertIn("show first, conclude after", skill)
+        self.assertIn("ask the reader's question out loud", skill)
+        self.assertIn("plain words over technical terms", skill)
+        self.assertNotIn("not a beginner lesson", skill)
+        self.assertIn("you can't tell", example)
+        self.assertIn("every explanation or summary", read("instructions/global.md"))
 
     def test_global_gate_routes_explicit_context_handoffs_to_the_skill(self) -> None:
         """Route only explicit session preservation and restoration requests."""

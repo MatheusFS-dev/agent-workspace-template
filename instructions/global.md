@@ -146,7 +146,7 @@ Follow applicable project instructions and matching skills. Never modify skill f
 
 ## Explanations and reports gate
 
-- Use the `debriefer` skill for reports of findings and for explanations given to the user in the chat, such as test or simulation results, analyses, investigations, explaining a paper or method, proposed solutions, and explanations of why something happens.
+- Use the `debriefer` skill for reports of findings and for every explanation or summary given to the user in the chat (explanations given to the user in the chat include answers to why, how, and what questions and comparisons of options), such as test or simulation results, analyses, investigations, explaining a paper or method, proposed solutions, and explanations of why something happens.
 - Never activate this gate for writing or editing papers, manuscripts, `.tex` files, or `README.md` files. They follow the scientific writing and README gates.
 - Save a report file under `docs/reports/` only when the user asks for a report or file.
 
